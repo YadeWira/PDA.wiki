@@ -1,5 +1,15 @@
 # Building
 
-> **Not yet.** PDA is at the concept stage: there is no code and no release. This page fills in with the first release; until then the plan is in [doc/SCOPE.txt](https://github.com/YadeWira/PDA/blob/main/doc/SCOPE.txt).
+FreePascal 3.2.2, no libraries (a C part comes later, with libpda):
 
-The toolchain will be the family's: FreePascal 3.2.2 and a C compiler (gcc or clang), no libraries.
+    ./build.sh               # build/pda and build/tests/*
+    sh .github/test.sh       # what CI runs on every platform
+
+`.github/test.sh` runs the BLAKE3 vectors (`pas/tests/kat.txt`), the
+container's tests (`test_format`), the command's checks
+(`pas/tests/cli.sh`), `pda selftest`, and the round trip of every file in
+`tests/doc`, then writes `hash.txt`: the SHA-256 of each sample's `.pda`,
+which CI compares across the six platforms.
+
+32-bit Linux: `scripts/fpc-i386.sh DIR` builds a 32-bit FreePascal, then
+`FPC=DIR/fpc ./build.sh build32`.

@@ -2,11 +2,13 @@
 
 **packDocument Algorithm**: lossless recompression of documents (PDF,
 Office, OpenDocument, EPUB, CHM, ...), byte for byte, verified before
-writing. **Concept stage**: no code and no measurements yet, so there are
-no numbers on this wiki. A long-term project.
+writing. **Early development**: the base layer works (the `pda` command,
+the `.pda` container and its checks), but every file is still stored as it
+is, so there are no compression numbers on this wiki yet. A long-term
+project.
 
-    pda a report.pdf      # -> report.pda   (planned)
-    pda x report.pda      # -> report.pdf, the same file byte for byte
+    pda a report.pdf          # -> report.pdf.pda
+    pda x report.pdf.pda      # -> report.pdf, the same file byte for byte
 
 PDA opens the document, undoes every compression that compresses little
 so that it can be redone exactly, sends each stream to the family member
@@ -25,7 +27,7 @@ that handles it best, and rebuilds the original identically.
 ## Pages
 
 - [[Installing]]: release archives (none yet).
-- [[Using pda|Using-pda]]: the commands (planned, same as the family).
+- [[Using pda|Using-pda]]: the commands.
 - [[What PDA handles|What-PDA-handles]]: the formats in scope and who handles each stream.
 - [[Benchmarks]]: measurements (none yet).
 - [[Safety and robustness|Safety-and-robustness]]: the family's guarantees, as they will apply.
@@ -33,8 +35,8 @@ that handles it best, and rebuilds the original identically.
 - [[The zpaq-std plugin|The-zpaq-std-plugin]]: planned.
 - [[Library and 7-Zip|Library-and-7-Zip]]: libpda and its method IDs (planned).
 - [[Platforms]]: the family's six targets.
-- [[Building]]: nothing to build yet.
-- [[Source layout|Source-layout]]: what the repo holds today.
+- [[Building]]: FreePascal 3.2.2, `./build.sh`.
+- [[Source layout|Source-layout]]: what each file does.
 - [[FreePascal pitfalls|FreePascal-pitfalls]]: none met yet.
 - [[How it works|How-it-works]]: the planned design.
 - [[Releases]]: none yet.
